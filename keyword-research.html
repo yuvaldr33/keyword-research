@@ -1,0 +1,657 @@
+<title>חקר מילות מפתח — פריצת רכבים | ראשל"צ, חולון, בת ים</title>
+<style>
+  @font-face {
+    font-family: 'Heebo';
+    src: local('Heebo'), local('Arial Hebrew'), local('Arial');
+    font-weight: 100 900;
+  }
+
+  :root {
+    --bg: #F6F4F1;
+    --surface: #FFFFFF;
+    --text: #1E2328;
+    --text-secondary: #5A6370;
+    --border: #D8D4CF;
+    --primary: #1B3A4B;
+    --accent: #D4922A;
+    --accent-soft: #FDF5E8;
+    --up: #2D7A55;
+    --up-bg: #E8F5EE;
+    --down: #B84A2F;
+    --down-bg: #FDEEEA;
+    --high: #C13B3B;
+    --high-bg: #FDE8E8;
+    --medium: #C87B1A;
+    --medium-bg: #FDF3E0;
+    --low: #2D7A55;
+    --low-bg: #E8F5EE;
+    --shadow: 0 1px 3px rgba(27,58,75,0.06);
+    --shadow-lg: 0 4px 16px rgba(27,58,75,0.08);
+    --radius: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181D;
+      --surface: #1C2127;
+      --text: #E4E6E9;
+      --text-secondary: #8C939D;
+      --border: #2E353D;
+      --primary: #6BAFD4;
+      --accent: #E4A63D;
+      --accent-soft: #2A2318;
+      --up: #4EBB82;
+      --up-bg: #1A2E23;
+      --down: #E06B4F;
+      --down-bg: #2E1D18;
+      --high: #E05A5A;
+      --high-bg: #2E1818;
+      --medium: #E0A032;
+      --medium-bg: #2E2518;
+      --low: #4EBB82;
+      --low-bg: #1A2E23;
+      --shadow: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-lg: 0 4px 16px rgba(0,0,0,0.25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14181D;
+    --surface: #1C2127;
+    --text: #E4E6E9;
+    --text-secondary: #8C939D;
+    --border: #2E353D;
+    --primary: #6BAFD4;
+    --accent: #E4A63D;
+    --accent-soft: #2A2318;
+    --up: #4EBB82;
+    --up-bg: #1A2E23;
+    --down: #E06B4F;
+    --down-bg: #2E1D18;
+    --high: #E05A5A;
+    --high-bg: #2E1818;
+    --medium: #E0A032;
+    --medium-bg: #2E2518;
+    --low: #4EBB82;
+    --low-bg: #1A2E23;
+    --shadow: 0 1px 3px rgba(0,0,0,0.2);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  :root[data-theme="light"] {
+    --bg: #F6F4F1;
+    --surface: #FFFFFF;
+    --text: #1E2328;
+    --text-secondary: #5A6370;
+    --border: #D8D4CF;
+    --primary: #1B3A4B;
+    --accent: #D4922A;
+    --accent-soft: #FDF5E8;
+    --up: #2D7A55;
+    --up-bg: #E8F5EE;
+    --down: #B84A2F;
+    --down-bg: #FDEEEA;
+    --high: #C13B3B;
+    --high-bg: #FDE8E8;
+    --medium: #C87B1A;
+    --medium-bg: #FDF3E0;
+    --low: #2D7A55;
+    --low-bg: #E8F5EE;
+    --shadow: 0 1px 3px rgba(27,58,75,0.06);
+    --shadow-lg: 0 4px 16px rgba(27,58,75,0.08);
+    --radius: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    direction: rtl;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+  .header-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-bottom: 8px;
+  }
+  .header-meta {
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-meta span::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .data-badge {
+    display: inline-block;
+    background: var(--up-bg);
+    color: var(--up);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 12px;
+  }
+
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .summary-card .label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .summary-card .value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .summary-card .note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .table-section {
+    margin-bottom: 36px;
+  }
+  .table-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 780px;
+  }
+  thead {
+    background: var(--primary);
+    color: #fff;
+  }
+  :root[data-theme="dark"] thead { background: #243640; }
+  @media (prefers-color-scheme: dark) { thead { background: #243640; } }
+  :root[data-theme="light"] thead { background: var(--primary); }
+  th {
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child { border-radius: 0 var(--radius) 0 0; }
+  th:last-child { border-radius: var(--radius) 0 0 0; }
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--accent-soft); }
+
+  .kw-rank {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 50%;
+  }
+
+  .kw-name {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 14.5px;
+  }
+
+  .vol-range {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 14px;
+    direction: ltr;
+    display: inline-block;
+  }
+  .vol-highlight {
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .trend-up {
+    color: var(--up);
+    background: var(--up-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-block;
+    direction: ltr;
+  }
+  .trend-neutral {
+    color: var(--text-secondary);
+    background: var(--bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-block;
+    direction: ltr;
+  }
+
+  .comp-high {
+    color: var(--high);
+    background: var(--high-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+  }
+  .comp-medium {
+    color: var(--medium);
+    background: var(--medium-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+  }
+  .comp-low {
+    color: var(--low);
+    background: var(--low-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+  }
+
+  .cpc {
+    font-weight: 600;
+    direction: ltr;
+    display: inline-block;
+    font-size: 13px;
+  }
+  .cpc-na {
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  .insights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 640px) {
+    .insights { grid-template-columns: 1fr; }
+  }
+  .insight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .insight-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .insight-card p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .insight-card .highlight {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .competitors {
+    margin-bottom: 36px;
+  }
+  .comp-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .comp-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .methodology {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .methodology strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .section-h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+</style>
+
+<div class="page">
+
+  <header class="header">
+    <div class="header-eyebrow">חקר מילות מפתח</div>
+    <h1>פריצת רכבים — ראשון לציון, חולון ובת ים</h1>
+    <div class="header-meta">
+      <span>אוגוסט 2026</span>
+      <span>10 מילות מפתח מובילות</span>
+      <span>כלל ישראל (ממוקד מרכז-דרום)</span>
+    </div>
+    <div class="data-badge">נתונים אמיתיים — Google Keyword Planner יולי 2025 – יוני 2026</div>
+  </header>
+
+  <div class="summary-row">
+    <div class="summary-card">
+      <div class="label">מילת מפתח מובילה</div>
+      <div class="value" style="font-size:20px;">מנעולן רכב</div>
+      <div class="note">1K–10K חיפושים/חודש</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">עלייה שנתית בולטת</div>
+      <div class="value" style="color: var(--up);">+900%</div>
+      <div class="note">״מנעולן רכב״ — YoY</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">טווח עלות לקליק</div>
+      <div class="value">1.73–39₪</div>
+      <div class="note">לפי מילת מפתח</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">מתחרים פעילים באזור</div>
+      <div class="value">12+</div>
+      <div class="note">מודעות + אורגני</div>
+    </div>
+  </div>
+
+  <section class="table-section">
+    <h2>10 מילות המפתח המובילות</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>מילת מפתח</th>
+            <th>חיפושים/חודש</th>
+            <th>שינוי שנתי (YoY)</th>
+            <th>שינוי 3 חודשים</th>
+            <th>תחרות</th>
+            <th>עלות לקליק (טווח)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="kw-rank">1</span></td>
+            <td><div class="kw-name">מנעולן רכב</div></td>
+            <td><span class="vol-range vol-highlight">1K – 10K</span></td>
+            <td><span class="trend-up">+900%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-medium">בינונית</span></td>
+            <td><span class="cpc">4.46 – 20.22₪</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">2</span></td>
+            <td><div class="kw-name">פורץ רכבים</div></td>
+            <td><span class="vol-range">100 – 1K</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-medium">בינונית</span></td>
+            <td><span class="cpc">9.45 – 37.75₪</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">3</span></td>
+            <td><div class="kw-name">פריצת רכבים</div></td>
+            <td><span class="vol-range">100 – 1K</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-low">נמוכה</span></td>
+            <td><span class="cpc">6.49 – 31.13₪</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">4</span></td>
+            <td><div class="kw-name">מנעולן לרכב</div></td>
+            <td><span class="vol-range">100 – 1K</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-high">גבוהה</span></td>
+            <td><span class="cpc">6.91 – 25.45₪</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">5</span></td>
+            <td><div class="kw-name">פורץ מכוניות</div></td>
+            <td><span class="vol-range">10 – 100</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-high">גבוהה</span></td>
+            <td><span class="cpc">12.43 – 38.90₪</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">6</span></td>
+            <td><div class="kw-name">פורץ לרכב</div></td>
+            <td><span class="vol-range">10 – 100</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-high">גבוהה</span></td>
+            <td><span class="cpc">13.68 – 39.22₪</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">7</span></td>
+            <td><div class="kw-name">פתיחת רכב</div></td>
+            <td><span class="vol-range">10 – 100</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-high">גבוהה</span></td>
+            <td><span class="cpc-na">אין נתון</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">8</span></td>
+            <td><div class="kw-name">פורץ רכבים מחיר</div></td>
+            <td><span class="vol-range">10 – 100</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-high">גבוהה</span></td>
+            <td><span class="cpc">5.34 – 28.64₪</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">9</span></td>
+            <td><div class="kw-name">מנעולן רכב מחיר</div></td>
+            <td><span class="vol-range">10 – 100</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-high">גבוהה</span></td>
+            <td><span class="cpc-na">אין נתון</span></td>
+          </tr>
+          <tr>
+            <td><span class="kw-rank">10</span></td>
+            <td><div class="kw-name">פתיחת רכב ללא מפתח</div></td>
+            <td><span class="vol-range">10 – 100</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="trend-neutral">0%</span></td>
+            <td><span class="comp-medium">בינונית</span></td>
+            <td><span class="cpc-na">אין נתון</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <h2>תובנות ואסטרטגיה</h2>
+    <div class="insights">
+      <div class="insight-card">
+        <h3>״מנעולן רכב״ — המילה שחייבים לתפוס</h3>
+        <p>
+          הביטוי עם הנפח הגדול ביותר (1K–10K) ועלייה שנתית של <span class="highlight">+900%</span>.
+          תחרות בינונית עם CPC סביר (4.46–20.22₪).
+          זו מילת המפתח הראשית שצריכה להופיע בכותרת האתר, במודעות, ובדף הנחיתה.
+        </p>
+      </div>
+      <div class="insight-card">
+        <h3>״פריצת רכבים״ — תחרות נמוכה, הזדמנות</h3>
+        <p>
+          100–1K חיפושים עם תחרות <span class="highlight">נמוכה</span> — חריג בנישה הזו.
+          CPC מתחיל מ-6.49₪ בלבד. ביטוי אידיאלי לקמפיין SEO אורגני
+          ולמודעות עם תקציב מוגבל. בונוס: מתאר בדיוק את השירות שלך.
+        </p>
+      </div>
+      <div class="insight-card">
+        <h3>מודעות: תעדוף CPC נמוך</h3>
+        <p>
+          ״פורץ רכבים מחיר״ מתחיל מ-5.34₪ לקליק — הכי זול ברשימה.
+          ״פריצת רכבים״ מ-6.49₪.
+          לעומת זאת, ״פורץ לרכב״ ו״פורץ מכוניות״ מגיעים ל-38–39₪ לקליק.
+          התמקד בביטויים הזולים קודם ותפזר תקציב בחכמה.
+        </p>
+      </div>
+      <div class="insight-card">
+        <h3>נתח חשיפות: צריך קמפיין פעיל</h3>
+        <p>
+          העמודה ״נתח חשיפות של מודעה״ מראה "—" בכל המילות.
+          זה בגלל שאין לך קמפיין פעיל כרגע — ברגע שתתחיל קמפיין, הנתון הזה יתמלא
+          ותוכל לראות כמה מהחשיפות הפוטנציאליות אתה באמת תופס.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <h2>המלצה: סדר עדיפויות לקמפיין</h2>
+    <div class="insights">
+      <div class="insight-card" style="border-right: 3px solid var(--up);">
+        <h3>עדיפות ראשונה — מודעות</h3>
+        <p>
+          <strong>1. מנעולן רכב</strong> — נפח הכי גבוה, תחרות בינונית<br>
+          <strong>2. פריצת רכבים</strong> — תחרות נמוכה, CPC זול<br>
+          <strong>3. פורץ רכבים</strong> — נפח טוב, מתאר את השירות
+        </p>
+      </div>
+      <div class="insight-card" style="border-right: 3px solid var(--accent);">
+        <h3>עדיפות שנייה — SEO אורגני</h3>
+        <p>
+          <strong>4. מנעולן לרכב</strong> — וריאציה חשובה, נפח טוב<br>
+          <strong>5. פתיחת רכב ללא מפתח</strong> — תחרות בינונית, כוונה ברורה<br>
+          <strong>6. פורץ רכבים מחיר</strong> — כוונת קנייה, CPC זול
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="competitors">
+    <h2 class="section-h2">מתחרים מובילים באזור</h2>
+    <div class="comp-list">
+      <span class="comp-chip">ronilocks.com</span>
+      <span class="comp-chip">lock4you.co.il</span>
+      <span class="comp-chip">manulanfix.co.il</span>
+      <span class="comp-chip">locksmith-south.co.il</span>
+      <span class="comp-chip">superlocksmith.co.il</span>
+      <span class="comp-chip">glocksmith.co.il</span>
+      <span class="comp-chip">adirlocksmith.co.il</span>
+      <span class="comp-chip">igl-lock.co.il</span>
+      <span class="comp-chip">soskeys.co.il</span>
+      <span class="comp-chip">key4u.co.il</span>
+      <span class="comp-chip">shield-locksmith.com</span>
+      <span class="comp-chip">weiss-locks.com</span>
+    </div>
+  </section>
+
+  <div class="methodology">
+    <strong>מקור הנתונים:</strong>
+    הנתונים בדוח זה מבוססים על <strong>Google Keyword Planner</strong> (יולי 2025 – יוני 2026), סינון: ישראל, עברית.
+    <br><br>
+    <strong>למה טווחים ולא מספרים מדויקים?</strong>
+    Google Keyword Planner מציג טווחים (כמו 100–1K) כשאין קמפיין פעיל.
+    ברגע שתפעיל קמפיין Google Ads, תקבל מספרים מדויקים ונתוני חשיפות.
+    <br><br>
+    <strong>הערה על מיקוד גיאוגרפי:</strong>
+    הנתונים הם לכלל ישראל. לראשון לציון, חולון ובת ים (כ-8% מאוכלוסיית ישראל),
+    יש לחלק את הנפחים בהתאם. למשל, ״מנעולן רכב״ באזור שלך — כ-80–800 חיפושים/חודש.
+  </div>
+
+</div>
